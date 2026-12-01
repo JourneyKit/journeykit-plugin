@@ -45,7 +45,7 @@ Text fields take a string with a little Markdown (`**bold**`, `*italic*`, `[labe
 [
   { "type": "heading", "level": 1, "text": "Welcome, {{firstName}}" },
   { "type": "text", "text": "Here is how to start. Questions? [Read the guide](https://example.com/guide)." },
-  { "type": "button", "label": "Open the app", "href": "{{app_url}}" }
+  { "type": "button", "label": "Open the app", "href": "{{app}}" }
 ]
 ```
 
@@ -57,7 +57,8 @@ The template's structure and styles are the design; its words and pictures are s
 
 - Rewrite every sample sentence, heading, table row, quote, price, code and name for the user's product. Ship no sample copy and invent no facts, numbers or customer quotes: take them from the user or the product, or cut that block.
 - Keep the block types and options (`tone`, `size`, `level`, `variant`) of what you keep. Delete, repeat or reorder whole blocks freely.
-- Replace `https://example.com` links and every `{{…_url}}` with a real link, or keep the placeholder and bind it.
+- Replace `https://example.com` links with real ones.
+- Placeholders (`{{name}}`, `{{app}}`) belong only in an email an automation sends, where each contact gets their own values. Keep their names short, one word where it can be. A broadcast, an issue or a lead magnet page is written once for everyone: write the real words and links in place of every `{{…}}` from a template, and greet without the reader's name ("Hi there").
 - Images under `/api/assets/placeholder-…` are stand-ins. Use a public image URL from the user's product, or remove the image. If one stays for the user to replace in the editor, say so.
 - Leave out the logo, footer, postal address, unsubscribe link and "Sent via" line. They are added to every email.
 - Blocks have no colours or fonts; the branding supplies them. Don't put HTML in text: it is shown as written.
@@ -72,9 +73,9 @@ Pass the result as `blocks`:
 | A broadcast or a list issue | `broadcasts_create`, `broadcasts_update` |
 | A `page` lead magnet | `lead_magnets_set_page` |
 
-Each `{{key}}` needs a value when it's sent: an email's `parameters` (left out, they're read from the copy) bound in the automation's email step, a broadcast's `bindings` and `fallbacks`. Lead magnet pages take no placeholders.
+Each `{{key}}` in an email needs a value when it's sent: its `parameters` (left out, they're read from the copy) bound in the automation's email step. Broadcasts and issues are written without placeholders; `bindings` and `fallbacks` are there only when the user asks for a contact's field in one. Lead magnet pages take no placeholders.
 
-`templateId` on the create tools uses a template untouched, sample copy included. Use it only when the user wants to edit the copy in the dashboard themselves, and say the sample copy is still in it.
+`templateId` on the create tools uses a template untouched, sample copy included (for a broadcast, an issue or a page, its placeholders are filled with sample values and the workspace's name). Use it only when the user wants to edit the copy in the dashboard themselves, and say the sample copy is still in it.
 
 ## Change an existing email
 
