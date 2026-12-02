@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Connections to other apps.** Needs a JourneyKit server with `connections_*`. New MCP tools `connections_list`, `connections_create`, `connections_update`, `connections_test` and `connections_delete` manage saved connections (an API address and a key, stored encrypted and never returned), and workflows take a new `http` step that sends a request with one. Adding, changing, testing and removing need a signed-in owner or admin. The `workflows` skill uses them.
 - Template placeholders have short names (`{{app}}`, `{{post}}`, `{{code}}` instead of `{{app_url}}`, `{{content_url}}`, `{{discount_code}}`). A broadcast, issue or lead magnet page made with a `templateId` comes with no placeholders: sample values and the workspace's name are filled in. The `emails` skill writes placeholders only in automation emails.
 - New MCP tool `activity_list`: what happened in the workspace, newest first (new contacts, events, automation runs and emails, broadcasts and issues going out), filterable by `kinds`. The `troubleshooting` skill uses it to see what happened lately.
 - `metrics_series` and `metrics_summary` return `startingTotal`: for contacts, how many there were before the range, so `startingTotal + current` is the total.
