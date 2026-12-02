@@ -36,16 +36,16 @@ Say which one you chose when you propose the email.
 ## Pick a starting point
 
 1. `email_templates_list`, with a `query` (one or two words: "trial", "newsletter", "sale") or a `category`. Read `description`: it says when each one is sent. Prefer a template when one matches the job, even loosely.
-2. `email_templates_get` for the one that fits. It returns its `blocks`, and its `parameters` can go straight into a preset.
+2. `email_templates_get` for the one that fits. It returns its `blocks` and `fallbacks`, ready to pass to a preset.
 3. Nothing fits, or a section is missing: `email_blocks_list` without filters for the names, then with `ids` (or a `group`) for the `blocks` of the ones you need. Its `reference` lists every block type and its fields, for blocks written by hand.
 
 Text fields take a string with a little Markdown (`**bold**`, `*italic*`, `[label](https://…)`, a newline for a line break) or spans. A minimal email:
 
 ```json
 [
-  { "type": "heading", "level": 1, "text": "Welcome, {{firstName}}" },
+  { "type": "heading", "level": 1, "text": "Welcome, {{contact.firstName}}" },
   { "type": "text", "text": "Here is how to start. Questions? [Read the guide](https://example.com/guide)." },
-  { "type": "button", "label": "Open the app", "href": "{{app}}" }
+  { "type": "button", "label": "Open the app", "href": "https://app.example.com" }
 ]
 ```
 
@@ -58,7 +58,7 @@ The template's structure and styles are the design; its words and pictures are s
 - Rewrite every sample sentence, heading, table row, quote, price, code and name for the user's product. Ship no sample copy and invent no facts, numbers or customer quotes: take them from the user or the product, or cut that block.
 - Keep the block types and options (`tone`, `size`, `level`, `variant`) of what you keep. Delete, repeat or reorder whole blocks freely.
 - Replace `https://example.com` links with real ones.
-- Placeholders (`{{name}}`, `{{app}}`) belong only in an email an automation sends, where each contact gets their own values. Keep their names short, one word where it can be. A broadcast, an issue or a lead magnet page is written once for everyone: write the real words and links in place of every `{{…}}` from a template, and greet without the reader's name ("Hi there").
+- Variables say where their value comes from (see "Variables" below). A lead magnet page has none: it isn't sent to anyone. Links and other details that are the same for everyone are written out, not variables.
 - Images under `/api/assets/placeholder-…` are stand-ins. Use a public image URL from the user's product, or remove the image. If one stays for the user to replace in the editor, say so.
 - Leave out the logo, footer, postal address, unsubscribe link and "Sent via" line. They are added to every email.
 - Blocks have no colours or fonts; the branding supplies them. Don't put HTML in text: it is shown as written.
@@ -73,20 +73,26 @@ Pass the result as `blocks`:
 | A broadcast or a list issue | `broadcasts_create`, `broadcasts_update` |
 | A `page` lead magnet | `lead_magnets_set_page` |
 
-Each `{{key}}` in an email needs a value when it's sent: its `parameters` (left out, they're read from the copy) bound in the automation's email step. Broadcasts and issues are written without placeholders; `bindings` and `fallbacks` are there only when the user asks for a contact's field in one. Lead magnet pages take no placeholders.
+## Variables
 
-`templateId` on the create tools uses a template untouched, sample copy included (for a broadcast, an issue or a page, its placeholders are filled with sample values and the workspace's name). Use it only when the user wants to edit the copy in the dashboard themselves, and say the sample copy is still in it.
+The same in every email:
+
+- `{{contact.firstName}}`: a field of the contact it goes to. `firstName`, `name`, `email`, `externalId`, or a custom field by its key (`{{contact.plan}}`; `contact_properties_list` lists them). Works in presets, broadcasts and issues.
+- `{{event.orderId}}`: a property of the event that started the automation. Only in a preset, sent by a workflow that starts on an event.
+- `{{confirm_url}}`: built in, for a list's confirmation email only.
+
+Give a variable a fallback in `fallbacks`, by its name without braces, e.g. `{ "contact.firstName": "there" }`. A variable with no value and no fallback is left empty. A broadcast refuses to send while that would happen for anyone (`broadcasts_audience` with `fields` counts them), and a workflow refuses to turn on while one of its emails uses a variable it can't fill. `{{firstName}}` without `contact.` or `event.` is refused.
+
+`templateId` on the create tools uses a template untouched, sample copy included (for a broadcast or an issue, `{{event.…}}` variables become sample text; for a page, all of them do; the workspace's name goes in). Use it only when the user wants to edit the copy in the dashboard themselves, and say the sample copy is still in it.
 
 ## Change an existing email
 
-`presets_get`, `broadcasts_get` or `lead_magnets_page` returns the email's `blocks`, including ones made in the dashboard. Change what was asked, keep the rest, and send the whole email back: updates replace it, so include the name, subject, preview text, parameters or bindings as they were. If `blocks` is null, the email can't be read; point the user at the dashboard editor instead of overwriting it.
+`presets_get`, `broadcasts_get` or `lead_magnets_page` returns the email's `blocks`, including ones made in the dashboard. Change what was asked, keep the rest, and send the whole email back: updates replace it, so include the name, subject, preview text and fallbacks as they were. If `blocks` is null, the email can't be read; point the user at the dashboard editor instead of overwriting it.
 
 A block that isn't right is refused with the block and the field (`blocks[2].items[0].title: …`); fix that one and send again.
 
 ## Check it
 
-`presets_send_test` takes the `blocks` and emails them to the signed-in member with sample values. It sends a real email, so ask first.
+`presets_send_test` takes the `blocks` and emails them to the signed-in member, variables filled from `values`, their fallbacks or sample values. It sends a real email, so ask first.
 
-Done when: the email is saved, reads as the user's own with no sample copy left, every `{{key}}` has a source, and you've told the user which template or blocks it uses and which images are still stand-ins.
-
-**Variables fill themselves.** A `{{key}}` with no binding takes the contact field of that name (`firstName`, `first_name` and `first name` all mean the first name; `name`, `email`, or any custom property by its key), and in an automation the trigger event's property of that name first. Bind a key only to choose a different source, and add a fallback for contacts who have no value.
+Done when: the email is saved, reads as the user's own with no sample copy left, every variable can be filled where it is sent, and you've told the user which template or blocks it uses and which images are still stand-ins.

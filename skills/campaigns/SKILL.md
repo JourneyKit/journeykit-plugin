@@ -22,9 +22,9 @@ Sending needs a postal address in the footer, so collect a missing one from the 
 ## Broadcasts
 
 1. Propose the audience, subject, preview text, copy, and the template or blocks to build it from (`email_templates_list`, `email_blocks_list`).
-2. `broadcasts_create` saves a draft. Write the email as `blocks` with the `emails` skill: a template's or the library's blocks with the copy rewritten and `{{key}}` placeholders; the server applies the branding.
-3. Give each `{{key}}` a source in `bindings` and a value in `fallbacks`, such as `there` for `Hi {{firstName}}`.
-4. `broadcasts_audience` for the count; pass the contact fields the keys read as `fields` (e.g. `firstName,properties.plan`) and `missingFields` says how many recipients have no value. `broadcasts_send` refuses while a key without a fallback would be empty for anyone, so add the fallback first. Offer `presets_send_test` with the `blocks` so the user can read it first; it emails the signed-in member.
+2. `broadcasts_create` saves a draft. Write the email as `blocks` with the `emails` skill: a template's or the library's blocks with the copy rewritten; the server applies the branding. Only `{{contact.<field>}}` variables work in a broadcast.
+3. Give each variable a value in `fallbacks`, such as `{ "contact.firstName": "there" }` for `Hi {{contact.firstName}}`.
+4. `broadcasts_audience` for the count; pass the fields the variables read as `fields` (e.g. `firstName,plan`) and `missingFields` says how many recipients have no value. `broadcasts_send` refuses while a variable without a fallback would be empty for anyone, so add the fallback first. Offer `presets_send_test` with the `blocks` so the user can read it first; it emails the signed-in member.
 5. `broadcasts_send`, now or with `at`, only after the user approves that audience count in this conversation. `broadcasts_cancel` stops one that is scheduled or sending.
 
 Report with `broadcasts_get`, `broadcasts_messages` and `broadcasts_links`.

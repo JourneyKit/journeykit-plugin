@@ -64,7 +64,7 @@ Work it all out before touching anything.
 | Win-back | `subscription_cancelled` | wait 7d → email | `subscription_started` |
 | Milestone | a property such as `projectCount` becoming `5` | celebrate + next step | a deeper action |
 
-Each email has name, subject, preview text, a short body in the product's voice (read the marketing copy), one clear call to action as a button linking to the right page of the app, and `{{key}}` parameters (usually `firstName`, bound to the contact field, with a sample). Keep emails under ~120 words.
+Each email has name, subject, preview text, a short body in the product's voice (read the marketing copy), one clear call to action as a button linking to the right page of the app, and variables such as `{{contact.firstName}}` (with a fallback like "there") or `{{event.plan}}` for a detail the trigger event carries. Keep emails under ~120 words.
 
 ## Step 4: Propose the plan, once
 
@@ -102,8 +102,8 @@ Done when: every event in the plan has exactly one call site, identify covers ev
 
 ## Step 7: Emails and automations
 
-1. **Emails:** `presets_create` per email with `name`, `subject`, `previewText`, `parameters` and `blocks`, written with the `emails` skill: the template that matches the email's job (`email_templates_list`, such as `welcome`, `setup-checklist`, `trial-ending`, `win-back`) or blocks (`email_blocks_list`), with all its sample copy and links replaced by the product's. The blocks are what the dashboard editor edits; the server applies the workspace branding. Every email is built in the workspace's branding as it is when it is sent, so a later branding change reaches existing emails; there is no need to recreate them. Reuse an existing email with the same purpose instead (`presets_update` if its copy should change).
-2. **Automations:** `workflows_create` per automation with `status: "paused"`: trigger, steps, goal, 10% holdout. Email steps use `presetId` to reference the emails from 1 and bind every required parameter (`firstName` → `{ "kind": "contact", "path": "properties.firstName" }`). Every event and property an automation references must exist from step 5.
+1. **Emails:** `presets_create` per email with `name`, `subject`, `previewText`, `fallbacks` and `blocks`, written with the `emails` skill: the template that matches the email's job (`email_templates_list`, such as `welcome`, `setup-checklist`, `trial-ending`, `win-back`) or blocks (`email_blocks_list`), with all its sample copy and links replaced by the product's. The blocks are what the dashboard editor edits; the server applies the workspace branding. Every email is built in the workspace's branding as it is when it is sent, so a later branding change reaches existing emails; there is no need to recreate them. Reuse an existing email with the same purpose instead (`presets_update` if its copy should change).
+2. **Automations:** `workflows_create` per automation with `status: "paused"`: trigger, steps, goal, 10% holdout. Email steps use `presetId` to reference the emails from 1; the emails' variables say where their values come from, so a step needs nothing else. Every event and property an automation references must exist from step 5.
 3. `workflows_get` each one and check that it matches the plan and its status is `paused`.
 
 Done when: every planned automation exists paused, with its emails and references all resolved.
