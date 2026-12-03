@@ -5,7 +5,7 @@ description: Build and measure JourneyKit automations, segments and emails, and 
 
 # Automations, segments and reporting
 
-A **automation** is a trigger (an event, a contact property change, or a hand-over from another automation), then ordered steps, then a measurement (goal event within a window, optional holdout). A **segment** is a saved set of conditions over contact properties, events, activity, engagement level and other segments.
+A **automation** is a trigger (an event, a contact property change, a date, or a hand-over from another automation), then ordered steps, then a measurement (goal event within a window, optional holdout). A **segment** is a saved set of conditions over contact properties, events, activity, engagement level and other segments.
 
 Everything goes through the JourneyKit MCP server. Each operation is its own tool, and its input schema is the contract; this file only names them.
 
@@ -38,7 +38,8 @@ Done when: the automation exists **paused**, matches the approved proposal, and 
 
 ### Step gotchas
 
-- Waits are relative: `wait` takes a duration and `wait_until` a time of day. To reach "3 days before the trial ends", wait the trial length minus 3 days from `trial_started`.
+- For a day tied to a contact's date, use a `date` trigger, not waits: `{ "type": "date", "key": "trialEndsAt", "offsetDays": -3, "hour": 9, "minute": 0, "timezone": "Europe/Berlin" }` is "3 days before the trial ends, at 09:00", `offsetDays: 180` on `last_visit` a win-back. The field must be a contact property of type `date` (`contact_properties_list`). Each contact is scheduled from their own value and moved when it changes; turning the automation on skips days already past, so suggest a one-time broadcast to a segment for contacts already overdue. `workflows_get` returns `schedule` (`soon`, `total`, `next`). Event variables (`{{event.*}}`) don't work with it.
+- Waits are relative: `wait` takes a duration and `wait_until` a time of day.
 - `wait_event` carries on when the event arrives, and on timeout it continues or exits per `onTimeout`. To email only contacts who didn't act, follow a `wait` with a `check` using `not_performed`.
 - A run that reaches its goal stops, so a goal event ends the nudges on its own.
 - A list's confirmation email is a normal automation made for that list (trigger `list_subscribed` with `where: { listId, needsConfirmation: "true" }`). Its email binds the email parameter `confirm_url` to `{ "kind": "confirm_link" }`, which builds the signed link from the trigger event's `listId`. Edit its copy freely, but keep that binding and keep the automation active.
