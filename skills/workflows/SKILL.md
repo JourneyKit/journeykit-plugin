@@ -39,6 +39,7 @@ Done when: the automation exists **paused**, matches the approved proposal, and 
 ### Step gotchas
 
 - For a day tied to a contact's date, use a `date` trigger, not waits: `{ "type": "date", "key": "trialEndsAt", "offsetDays": -3, "hour": 9, "minute": 0, "timezone": "Europe/Berlin" }` is "3 days before the trial ends, at 09:00", `offsetDays: 180` on `last_visit` a win-back. The field must be a contact property of type `date` (`contact_properties_list`). Each contact is scheduled from their own value and moved when it changes; turning the automation on skips days already past, so suggest a one-time broadcast to a segment for contacts already overdue. `workflows_get` returns `schedule` (`soon`, `total`, `next`). Event variables (`{{event.*}}`) don't work with it.
+- Ratings: a click in an email's rating block records `email_rated` (`score`, `scale`) and sets the contact's `last_rating` (number), `last_rating_scale` and `last_rated_at`. To act on it: send the email, `wait_event` `email_rated` with a timeout, then a `branch` on `{ "type": "property", "key": "last_rating", "op": "gte", "value": "4" }`. Leave the rating block's `href` empty so nobody unhappy lands on a public review page.
 - Waits are relative: `wait` takes a duration and `wait_until` a time of day.
 - `wait_event` carries on when the event arrives, and on timeout it continues or exits per `onTimeout`. To email only contacts who didn't act, follow a `wait` with a `check` using `not_performed`.
 - A run that reaches its goal stops, so a goal event ends the nudges on its own.

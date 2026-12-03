@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Ratings.** Needs a JourneyKit server with them. A click in a rating block records the built-in event `email_rated` and sets `last_rating`, `last_rating_scale` and `last_rated_at` on the contact; an empty `href` goes to a thank-you page. `broadcasts_get` stats and `workflows_analytics` email return `ratings`. The `workflows` and `emails` skills use them.
 - **QR codes.** Needs a JourneyKit server with them. Lists and lead magnets return `qrUrl`, `qrViews` and `qrSignups`; signups and claims through the code carry `via: "qr"`. The `campaigns` skill mentions them for signups in person.
 - **Adding people by hand with consent.** Needs a JourneyKit server with it. `contacts_create` takes `lists`, `source`, `consent` and `sendConfirmation` (default true; `contactId` is optional and defaults to the email), and refuses an existing person with `data.contactId`. `lists_add_subscribers` takes `consent` and `sendConfirmation`. `lists_for_contact` returns the consent record. The `campaigns` skill uses them.
 - **Date trigger.** Needs a JourneyKit server with it. A workflow trigger `{ "type": "date", "key", "offsetDays", "hour", "minute", "timezone" }` starts each contact on a day worked out from their date field (e.g. 180 days after `last_visit`). `workflows_get` returns `schedule`: how many are coming up. The `workflows` skill uses it instead of waits for days tied to a date.

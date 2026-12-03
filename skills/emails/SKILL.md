@@ -98,3 +98,5 @@ A block that isn't right is refused with the block and the field (`blocks[2].ite
 `presets_send_test` takes the `blocks` and emails them to the signed-in member, variables filled from `values`, their fallbacks or sample values. It sends a real email, so ask first.
 
 Done when: the email is saved, reads as the user's own with no sample copy left, every variable can be filled where it is sent, and you've told the user which template or blocks it uses and which images are still stand-ins.
+
+A `rating` block with an empty `href` sends clicks to JourneyKit's thank-you page, and every click is recorded as `email_rated` and the contact's `last_rating`. Prefer an empty `href` for ratings followed up by an automation (the `workflows` skill), so only happy contacts are sent on to a public review.
