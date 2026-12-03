@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Number and date conditions.** Needs a JourneyKit server with them. A segment `property` condition takes `gt`, `gte`, `lt`, `lte` (numeric `value`), `before`, `after` (`YYYY-MM-DD` `value`) and `older_than_days`, `within_days`, `within_next_days` (with `days`). The `workflows` skill uses them.
 - **Workspace language.** Needs a JourneyKit server with `workspace_settings_*`. New MCP tools `workspace_settings_get` and `workspace_settings_set_language` (`en` or `de`): the language of everything JourneyKit shows the workspace's contacts (email footer, signup forms, confirm, unsubscribe and preferences pages, lead magnet delivery email, new lists' starting wording). `email_templates_list`, `email_templates_get` and `email_blocks_list` return their copy in that language (same blocks in every language) and take an optional `language`. The `onboard`, `emails` and `campaigns` skills read it and write emails in it.
 - Template placeholders have short names (`{{app}}`, `{{post}}`, `{{code}}` instead of `{{app_url}}`, `{{content_url}}`, `{{discount_code}}`). A broadcast, issue or lead magnet page made with a `templateId` comes with no placeholders: sample values and the workspace's name are filled in. The `emails` skill writes placeholders only in automation emails.
 - New MCP tool `activity_list`: what happened in the workspace, newest first (new contacts, events, automation runs and emails, broadcasts and issues going out), filterable by `kinds`. The `troubleshooting` skill uses it to see what happened lately.
