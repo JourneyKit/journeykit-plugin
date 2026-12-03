@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Imports that start automations.** Needs a JourneyKit server with it. `contacts_import` takes `startAutomations`, `event`, `importId` and `fileName`; new read-only tool `contacts_import_preview` lists the active workflows such an import could start. The `campaigns` skill uses them.
 - **Coupons.** Needs a JourneyKit server with them. New MCP tools `coupons_list`, `coupons_get`, `coupons_create`, `coupons_update`, `coupons_archive`, `coupons_import_codes`, `coupons_codes`, `coupons_lookup`, `coupons_redeem`, `coupons_for_contact`. Emails take `{{coupon.<key>}}` and `{{coupon.<key>.expires}}`; redeeming records `coupon_redeemed`. The `campaigns` skill describes them.
 - **Ratings.** Needs a JourneyKit server with them. A click in a rating block records the built-in event `email_rated` and sets `last_rating`, `last_rating_scale` and `last_rated_at` on the contact; an empty `href` goes to a thank-you page. `broadcasts_get` stats and `workflows_analytics` email return `ratings`. The `workflows` and `emails` skills use them.
 - **QR codes.** Needs a JourneyKit server with them. Lists and lead magnets return `qrUrl`, `qrViews` and `qrSignups`; signups and claims through the code carry `via: "qr"`. The `campaigns` skill mentions them for signups in person.
