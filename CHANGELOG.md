@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **QR codes.** Needs a JourneyKit server with them. Lists and lead magnets return `qrUrl`, `qrViews` and `qrSignups`; signups and claims through the code carry `via: "qr"`. The `campaigns` skill mentions them for signups in person.
 - **Adding people by hand with consent.** Needs a JourneyKit server with it. `contacts_create` takes `lists`, `source`, `consent` and `sendConfirmation` (default true; `contactId` is optional and defaults to the email), and refuses an existing person with `data.contactId`. `lists_add_subscribers` takes `consent` and `sendConfirmation`. `lists_for_contact` returns the consent record. The `campaigns` skill uses them.
 - **Date trigger.** Needs a JourneyKit server with it. A workflow trigger `{ "type": "date", "key", "offsetDays", "hour", "minute", "timezone" }` starts each contact on a day worked out from their date field (e.g. 180 days after `last_visit`). `workflows_get` returns `schedule`: how many are coming up. The `workflows` skill uses it instead of waits for days tied to a date.
 - **Number and date conditions.** Needs a JourneyKit server with them. A segment `property` condition takes `gt`, `gte`, `lt`, `lte` (numeric `value`), `before`, `after` (`YYYY-MM-DD` `value`) and `older_than_days`, `within_days`, `within_next_days` (with `days`). The `workflows` skill uses them.
