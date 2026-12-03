@@ -15,7 +15,7 @@ Automated sequences belong to the `workflows` skill, and writing the email itsel
 
 ## Read the workspace first
 
-`email_postal_address_get`, `email_domain_get`, `email_branding_get`, `contacts_count`, `segments_list`, `lists_list`, `lead_magnets_list`.
+`email_postal_address_get`, `email_domain_get`, `email_branding_get`, `workspace_settings_get`, `contacts_count`, `segments_list`, `lists_list`, `lead_magnets_list`. Write in the workspace's language; signup forms and public pages already use it.
 
 Sending needs a postal address in the footer, so collect a missing one from the user and save it with `email_postal_address_set`. `broadcasts_send` refuses without it. Without a verified sending domain, email goes out from a shared address; mention that when it matters to the user, and use the `onboard` skill's sending step to set one up.
 

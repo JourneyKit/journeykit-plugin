@@ -23,7 +23,7 @@ Everything in the workspace goes through the JourneyKit MCP server, where each o
 
 1. `check_setup`. If the tools are missing or unauthorized, ask the user to connect (Claude Code: `/mcp` → `journeykit` → authenticate; Codex: `codex mcp login journeykit`; Cursor: Settings → MCP → JourneyKit → Connect) and retry. Tell the user which workspace you're connected to; if it's the wrong one, they reconnect and pick another on the consent screen.
    If they can't connect, continue in *manual mode* with just the code: the user creates a key under Settings → API keys and sets it in the backend's environment themselves, the host is `https://journeykit.io`, workspace changes (fields, events, branding, sender, emails, automations) are listed in the report for the user to make, and verification becomes "check Contacts in the dashboard".
-2. Read what exists: `contact_properties_list`, `event_definitions_list`, `email_branding_get`, `email_branding_presets`, `presets_list`, `workflows_list`, `email_domain_get`, `email_postal_address_get`.
+2. Read what exists: `contact_properties_list`, `event_definitions_list`, `email_branding_get`, `email_branding_presets`, `presets_list`, `workflows_list`, `email_domain_get`, `email_postal_address_get`, `workspace_settings_get` (the language contacts see).
 
 Done when: you know the workspace, whether it has an API key (prefixes only), its sender, and what's already defined.
 
@@ -84,7 +84,8 @@ Ask only what you can't decide, typically which action is the core action, if th
 1. **Fields:** `contact_properties_create` for each new field; `contact_properties_update` where a key exists with the wrong type or options.
 2. **Events:** `event_definitions_add_templates` for standard names, `event_definitions_create` for the rest, with description and properties; `event_definitions_update` for existing ones you've refined.
 3. **Branding:** `email_branding_update` with the full object (it replaces).
-4. **Sender:** `email_postal_address_set`. For a sending domain, `email_domain_set`, give the user the DNS records it returns, and call `email_domain_verify` once they've added them. DNS can take a while, so it needn't finish here: name it in the report if it's pending.
+4. **Language:** if the product's users don't read English (the site, the copy), `workspace_settings_set_language` (`de` for German). The footer, forms, public pages and templates follow it; write every email in that language.
+5. **Sender:** `email_postal_address_set`. For a sending domain, `email_domain_set`, give the user the DNS records it returns, and call `email_domain_verify` once they've added them. DNS can take a while, so it needn't finish here: name it in the report if it's pending.
 
 Done when: every field and event in the plan exists in the workspace with the agreed type.
 

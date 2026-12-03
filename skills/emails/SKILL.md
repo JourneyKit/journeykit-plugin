@@ -35,6 +35,8 @@ Say which one you chose when you propose the email.
 
 ## Pick a starting point
 
+Templates and blocks come in the workspace's language (`workspace_settings_get`; German is formal, "Sie"), with the same design in every language. Write your own copy in that language too.
+
 1. `email_templates_list`, with a `query` (one or two words: "trial", "newsletter", "sale") or a `category`. Read `description`: it says when each one is sent. Prefer a template when one matches the job, even loosely.
 2. `email_templates_get` for the one that fits. It returns its `blocks` and `fallbacks`, ready to pass to a preset.
 3. Nothing fits, or a section is missing: `email_blocks_list` without filters for the names, then with `ids` (or a `group`) for the `blocks` of the ones you need. Its `reference` lists every block type and its fields, for blocks written by hand.
