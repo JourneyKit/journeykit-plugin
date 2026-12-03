@@ -63,3 +63,8 @@ Attach `listIds` (a claim that joins a list follows that list's confirmation rul
 ## Importing contacts
 
 Only import people who agreed to hear from the user; ask where a list came from, and decline purchased or scraped ones. `contacts_import` takes up to 500 rows per call and is safe to repeat. For a large file, send the user to `/contacts/import`, which parses it in the browser. Import starts no automations and doesn't move `lastSeenAt`. Mark opt-outs from the old tool with `unsubscribed: true`, so they stay off the list. Report the `failed` rows.
+
+## Coupons
+
+A coupon campaign (`coupons_create`: `name`, optional `key`, `source` `generated` with a `prefix` or `list` with codes uploaded by `coupons_import_codes`, `validDays` or `validUntil`, a `note` for whoever redeems it) gives each contact their own code. Put `{{coupon.<key>}}` (and `{{coupon.<key>.expires}}`) in an automation email, broadcast or issue, best in a `code` block; the code is handed out at send and repeated until used. `coupons_lookup` and `coupons_redeem` check and redeem a code; redeeming records `coupon_redeemed`, a good goal event for a win-back. Discounts on medical treatments can be restricted (in Germany, HWG §7): for a clinic, ask the user to confirm the offer is allowed before creating it.
+
