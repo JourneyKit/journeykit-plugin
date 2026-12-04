@@ -61,7 +61,8 @@ The template's structure and styles are the design; its words and pictures are s
 - Keep the block types and options (`tone`, `size`, `level`, `variant`) of what you keep. Delete, repeat or reorder whole blocks freely.
 - Replace `https://example.com` links with real ones.
 - Variables say where their value comes from (see "Variables" below). A lead magnet page has none: it isn't sent to anyone. Links and other details that are the same for everyone are written out, not variables.
-- Images under `/api/assets/placeholder-…` are stand-ins. Use a public image URL from the user's product, or remove the image. If one stays for the user to replace in the editor, say so.
+- Images under `/api/assets/placeholder-…` are stand-ins. Use a public image URL from the user's product, make a branded image (below), or remove the image. If one stays for the user to replace in the editor, say so.
+- For a banner, a sale, a customer quote, a milestone number or an event, `images_create` draws a picture in the workspace's branding (colour, font, corners, logo) from a `layout` (`headline`, `offer`, `quote`, `stat`, `event`) and a few lines of text, and returns an image `block` to put in `blocks`. `images_layouts` lists the layouts and which text fields each uses. Use the user's real words: no invented discounts, dates, numbers or quotes. Repeat what matters (the code, the date) in a text block too, since many inboxes hide pictures at first.
 - Leave out the logo, footer, postal address, unsubscribe link and "Sent via" line. They are added to every email.
 - Blocks have no colours or fonts; the branding supplies them. Don't put HTML in text: it is shown as written.
 
