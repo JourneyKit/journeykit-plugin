@@ -74,6 +74,7 @@ Pass the result as `blocks`:
 | --- | --- |
 | An email (automation emails, course lessons) | `presets_create`, `presets_update` |
 | A broadcast or a list issue | `broadcasts_create`, `broadcasts_update` |
+| A new email that starts from an existing one ("like last week's", "a copy of the welcome email") | `presets_duplicate` or `broadcasts_duplicate`, then the update tool on the copy |
 | A `page` lead magnet | `lead_magnets_set_page` |
 
 ## Variables
