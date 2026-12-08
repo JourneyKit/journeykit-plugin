@@ -23,7 +23,7 @@ Everything in the workspace goes through the JourneyKit MCP server, where each o
 
 1. `check_setup`. If the tools are missing or unauthorized, ask the user to connect (Claude Code: `/mcp` → `journeykit` → authenticate; Codex: `codex mcp login journeykit`; Cursor: Settings → MCP → JourneyKit → Connect) and retry. Tell the user which workspace you're connected to; if it's the wrong one, they reconnect and pick another on the consent screen.
    If they can't connect, continue in *manual mode* with just the code: the user creates a key under Settings → API keys and sets it in the backend's environment themselves, the host is `https://journeykit.io`, workspace changes (fields, events, branding, sender, emails, automations) are listed in the report for the user to make, and verification becomes "check Contacts in the dashboard".
-2. Read what exists: `contact_properties_list`, `event_definitions_list`, `email_branding_get`, `email_branding_presets`, `presets_list`, `workflows_list`, `email_domain_get`, `email_postal_address_get`, `workspace_settings_get` (the language contacts see).
+2. Read what exists: `contact_properties_list`, `event_definitions_list`, `email_branding_get`, `email_branding_presets`, `presets_list`, `workflows_list`, `email_domain_get`, `email_postal_address_get`, `workspace_settings_get` (the language contacts see, and the time zone automations use).
 
 Done when: you know the workspace, whether it has an API key (prefixes only), its sender, and what's already defined.
 
