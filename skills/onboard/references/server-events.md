@@ -16,7 +16,7 @@ Base URL: `urls.ingest` from `check_setup`. Header `Authorization: Bearer <key>`
 - `timestamp` (ISO 8601) backfills history. Leave it out for live events.
 - Contacts are created on first sight, so a track for someone you haven't identified yet still works, but identify first to set their email and fields.
 - Properties merge key by key; keys you leave out stay as they are.
-- Signups from a server form go to `POST /api/subscribe` on `urls.host` with the same header: `{ "list": slug, "email", "name"? }`, or `{ "leadMagnet": slug, "email", "name"?, "lists"? }`. It answers `200` for every outcome, so a form never reveals whether an address is known, and a signup sends the list's confirmation email. A call with the key is treated as the product's own server vouching for the address: the person joins at once and gets no confirmation email.
+- Signups from a server form go to `POST /api/subscribe` on `urls.host` with the same header: `{ "list": slug, "email", "name"?, "sendConfirmation": true }`, or `{ "leadMagnet": slug, "email", "name"?, "lists"? }`. It answers `200` for every outcome, so a form never reveals whether an address is known, and with `sendConfirmation: true` a signup follows the list's confirmation rule, as on a JourneyKit form. Leave that out only when the product already knows the address is theirs (e.g. a signed-in user): they then join at once and get no confirmation email.
 
 ## Helper (TypeScript / Node 18+)
 
