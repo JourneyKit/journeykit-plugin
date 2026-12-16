@@ -64,7 +64,7 @@ Work it all out before touching anything.
 | Win-back | `subscription_cancelled` | wait 7d → email | `subscription_started` |
 | Milestone | a property such as `projectCount` becoming `5` | celebrate + next step | a deeper action |
 
-Each email has name, subject, preview text, a short body in the product's voice (read the marketing copy), one clear call to action as a button linking to the right page of the app, and variables such as `{{contact.firstName}}` (with a fallback like "there") or `{{event.plan}}` for a detail the trigger event carries. Keep emails under ~120 words.
+Each email has name, subject, preview text, a short body in the product's voice (read the marketing copy), one clear call to action as a button linking to the right page of the app, and variables such as `{{contact.firstName}}` (with a fallback like "there") or `{{event.plan}}` for a detail the trigger event carries. Keep emails under ~120 words, and write them as the `emails` skill's "Write it well" says.
 
 ## Step 4: Propose the plan, once
 

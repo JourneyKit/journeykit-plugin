@@ -53,6 +53,15 @@ Text fields take a string with a little Markdown (`**bold**`, `*italic*`, `[labe
 
 If the user is choosing, offer two or three templates by name with one line each.
 
+## Write it well
+
+Propose copy that does these four things, in order:
+
+1. **Gets attention in the inbox.** A specific, honest subject of 10 to 40 characters with the key words first, and a preview text of 30 to 90 characters that gives another reason to open instead of repeating it. No clickbait, capitals, "FREE!!!" or fake "Re:". The dashboard's checks use the same lengths. JourneyKit has no A/B test; don't offer one.
+2. **Earns interest.** Open with a strong statement, a question the reader relates to, a surprising observation, a problem they know, or a short true story. No generic introduction. Write like one person talking to another, in everyday words and short paragraphs: "We've just launched something new", not "We are pleased to announce".
+3. **Delivers the value** the subject promised. Use pictures, quotes, lists, columns and panels where they help someone skimming on a phone. Every part earns its place.
+4. **Asks for one thing.** One clear call to action that follows from the email. With nothing to click, invite a reply (when replies reach the user) or point to something worth reading. A P.S. is optional, for repeating the ask or adding a related tip.
+
 ## Make it theirs
 
 The template's structure and styles are the design; its words and pictures are samples.

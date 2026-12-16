@@ -25,6 +25,16 @@ To start only on some events, give the event trigger a `where`: property values 
 
 When a request depends on an event nobody tracks yet, say so and offer to add tracking (the `onboard` skill) before building on it.
 
+## What to suggest
+
+When the user asks what to automate, or has nothing yet, suggest these in order, and start with one:
+
+1. **Welcome sequence**, for everybody, about three emails. At once: thanks, what was promised, what to expect and how often. Two days later: the most useful content, a practical tip, or the story behind the business. Two or three days after that: the offer, with one clear next step. For a list, trigger on `list_confirmed` when it requires confirmation, else on `list_subscribed`, with `where: { "listId": "…" }`. A list may already have a welcome automation (`owner` in `workflows_list`): extend that one, so nobody is welcomed twice.
+2. **Lead magnet follow-up**, one per topic, on `lead_magnet_claimed` with its `leadMagnetId`. JourneyKit already delivers the resource, so start with a tip on using it a day or two later, then a true success story if the user has one, then an offer that fits the interest.
+3. **Reminders** that follow what people did, such as product onboarding. Before each email, a `check` that the step is still not done, so finished steps are skipped, and at least a day between emails. Lead people to the product's value, not through a list of features.
+
+Give something useful before asking for anything.
+
 ## Build
 
 1. **Propose** in plain words: trigger, audience, steps with timings, copy, goal event and window, holdout, and how often one contact may enter (`reentry`: `once`, `sequential` or `parallel`). Default to a 10% holdout when the user wants to know whether it works, and a goal event that is the behaviour the automation is for. The audience is a `check` as the first step, usually `in` a saved segment.
