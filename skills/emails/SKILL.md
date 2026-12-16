@@ -102,3 +102,5 @@ A block that isn't right is refused with the block and the field (`blocks[2].ite
 Done when: the email is saved, reads as the user's own with no sample copy left, every variable can be filled where it is sent, and you've told the user which template or blocks it uses and which images are still stand-ins.
 
 A `rating` block with an empty `href` sends clicks to JourneyKit's thank-you page, and every click is recorded as `email_rated` and the contact's `last_rating`. Prefer an empty `href` for ratings followed up by an automation (the `workflows` skill), so only happy contacts are sent on to a public review.
+
+A `choices` block is a one-click poll: give it a `question` and its answers' labels, and leave out `href`, so JourneyKit records each answer (`email_answered`, the contact's `last_answer`) and reports the results. An answer with an `href` goes there and isn't counted as an answer.
