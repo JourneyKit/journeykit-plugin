@@ -92,9 +92,10 @@ The same in every email:
 
 - `{{contact.firstName}}`: a field of the contact it goes to. `firstName`, `name`, `email`, `externalId`, or a custom field by its key (`{{contact.plan}}`; `contact_properties_list` lists them). Works in presets, broadcasts and issues.
 - `{{event.orderId}}`: a property of the event that started the automation. Only in a preset, sent by a workflow that starts on an event.
+- `{{run.order.total}}`: something an earlier step of the automation saved, here with `saveAs: "order"` (see the `workflows` skill). Only in a preset, sent by a workflow with a step that saves it.
 - `{{confirm_url}}`: built in, for a list's confirmation email only.
 
-Give a variable a fallback in `fallbacks`, by its name without braces, e.g. `{ "contact.firstName": "there" }`. A variable with no value and no fallback is left empty. A broadcast refuses to send while that would happen for anyone (`broadcasts_audience` with `fields` counts them), and a workflow refuses to turn on while one of its emails uses a variable it can't fill. `{{firstName}}` without `contact.` or `event.` is refused.
+Give a variable a fallback in `fallbacks`, by its name without braces, e.g. `{ "contact.firstName": "there" }`. A variable with no value and no fallback is left empty. A broadcast refuses to send while that would happen for anyone (`broadcasts_audience` with `fields` counts them), and a workflow refuses to turn on while one of its emails uses a variable it can't fill. `{{firstName}}` without `contact.`, `event.` or `run.` is refused.
 
 `templateId` on the create tools uses a template untouched, sample copy included (for a broadcast or an issue, `{{event.…}}` variables become sample text; for a page, all of them do; the workspace's name goes in). Use it only when the user wants to edit the copy in the dashboard themselves, and say the sample copy is still in it.
 
