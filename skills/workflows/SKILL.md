@@ -19,7 +19,7 @@ Ground every proposal in what the workspace has:
 - `contact_properties_list`: property keys, types and options.
 - `segments_list`, `workflows_list`, `presets_list`: reuse before creating. A workflow with an `owner` belongs to a list (its confirmation or welcome email) or a lead magnet (a course), which manages it: don't delete it as a duplicate.
 
-JourneyKit records some events itself, ready to use as triggers, goals and conditions: `email_opened`, `email_clicked`, `list_subscribed` (carries `listId`, `status` and `needsConfirmation`), `list_confirmed`, `list_unsubscribed`, `lead_magnet_claimed`, `lead_magnet_opened`.
+JourneyKit records some events itself, ready to use as triggers, goals and conditions: `email_opened`, `email_clicked`, `list_subscribed` (carries `listId`, `status` and `needsConfirmation`), `list_confirmed`, `list_unsubscribed`, `lead_magnet_claimed` (with `type: "form"`, also the answers, each under its field's key: `{{event.company}}`, or `"company"` in a `where` or `switch`), `lead_magnet_opened`.
 
 To start only on some events, give the event trigger a `where`: property values the event must have, compared as text. "Someone joins the Newsletter" is `{ "type": "event", "eventName": "list_subscribed", "where": { "listId": "<list id>" } }`, "claims this lead magnet" is `where: { "leadMagnetId": "…" }`, a custom event can filter on its own properties (`where: { "plan": "pro" }`). Prefer this to a first `switch` step on the same value: the dashboard shows it as "Someone joins Newsletter" and no run starts for other lists.
 

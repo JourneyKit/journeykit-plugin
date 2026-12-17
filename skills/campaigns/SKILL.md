@@ -65,8 +65,11 @@ The `type` is fixed at creation:
 | `page` | `lead_magnets_set_page` with `blocks`, written like an email (`emails` skill) |
 | `file` | An upload by the user on the lead magnet's Overview tab, which is dashboard-only |
 | `course` | Nothing. Creating it also creates a **live** automation with three lesson emails, one a day, to edit with `workflows_update`; write the lessons with `presets_update` (`emails` skill) |
+| `form` | Nothing. It starts with an optional name; set its questions with `lead_magnets_set_form` |
 
-Attach `listIds` (a claim that joins a list follows that list's confirmation rule) with `listConsent`: `included` says it plainly on the form, `checkbox` is an unticked box and the choice for EU audiences. Collect claims through `lead_magnets_set_public` (`publicUrl`), `embedUrl`, or the backend posting `{ "leadMagnet": slug, "email", "name"?, "lists"? }` to `POST /api/subscribe` with an API key, passing `lists: true` only when the box was ticked. Preview the delivery email with `lead_magnets_delivery_preview`, and report with `lead_magnets_get` and `lead_magnets_claims`.
+A `form` is for a quote request, an application, a survey or a contact form. `lead_magnets_set_form` takes every field in order (`key`, `label`, `type`, `required`, `placeholder`, `options` for a `select`) and replaces the earlier ones; the email address is always asked and isn't a field. A `key` names the contact property the answer fills when it is empty, so look at `contact_properties_list` first and reuse a fitting one; a new one is created. Keep it short: every question costs signups. `lead_magnets_claims` returns the `answers`.
+
+Attach `listIds` (a claim that joins a list follows that list's confirmation rule) with `listConsent`: `included` says it plainly on the form, `checkbox` is an unticked box and the choice for EU audiences. Collect claims through `lead_magnets_set_public` (`publicUrl`), `embedUrl`, or the backend posting `{ "leadMagnet": slug, "email", "name"?, "lists"?, "answers"? }` to `POST /api/subscribe` with an API key, passing `lists: true` only when the box was ticked. Preview the delivery email with `lead_magnets_delivery_preview`, and report with `lead_magnets_get` and `lead_magnets_claims`.
 
 `lead_magnets_archive` can't be undone, and it needs the user's word. To follow up, trigger an automation on `lead_magnet_claimed` or `lead_magnet_opened` with `where: { "leadMagnetId": "…" }`.
 
