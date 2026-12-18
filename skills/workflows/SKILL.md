@@ -1,6 +1,6 @@
 ---
 name: workflows
-description: Build and measure JourneyKit automations, segments and emails, and answer questions about contacts, engagement and results from workspace data. Use when asked to create an automation, nudge, onboarding or win-back flow, segment or email, or how an automation or the audience is doing.
+description: Build and measure JourneyKit automations, segments and emails, and answer questions about contacts, engagement and results from workspace data. Use when asked to create an automation, reminder, onboarding or win-back flow, segment or email, or how an automation or the audience is doing.
 ---
 
 # Automations, segments and reporting
@@ -59,7 +59,7 @@ Done when: the automation exists **paused**, matches the approved proposal, and 
 - To use what a step got in a later one, save it: `wait_event` (the event's properties), `http` (the app's answer) and `integration` (the action's `outputs` in `integrations_list`) take `saveAs`, a short name such as `order`. Later steps read it as `{{run.order.total}}` (lists by position, `{{run.order.items.0.name}}`) in an email preset or any step text, or with `{ "kind": "run", "path": "order.total", "fallback": "0" }` where a step takes a binding. Prefer this to writing a temporary value to the contact with `set`. It lasts for that run only and isn't handed over by `enter_workflow`. `active` is refused while a step reads a name that isn't saved on every path to it: after a `wait_event` with `onTimeout: "continue"`, give the value a fallback (an email's `fallbacks`, a binding's `fallback`), or use `onTimeout: "exit"`. A step text has no fallback.
 - Step texts (`notify`, an `http` path, an integration's `text` fields) take the variables emails have: `{{contact.firstName}}`, `{{event.plan}}`, `{{run.order.total}}`.
 - `wait_event` carries on when the event arrives, and on timeout it continues or exits per `onTimeout`. To email only contacts who didn't act, follow a `wait` with a `check` using `not_performed`.
-- A run that reaches its goal stops, so a goal event ends the nudges on its own.
+- A run that reaches its goal stops, so a goal event ends the reminders on its own.
 - A list's confirmation email is a normal automation made for that list (trigger `list_subscribed` with `where: { listId, needsConfirmation: "true" }`). Its email binds the email parameter `confirm_url` to `{ "kind": "confirm_link" }`, which builds the signed link from the trigger event's `listId`. Edit its copy freely, but keep that binding and keep the automation active.
 - `confirm_subscription` (`listId`) records a confirmation without the link, for example after your app verifies an address. It does nothing for someone who unsubscribed.
 - A required email parameter with no value fails the step. Bind each one to a contact field (`{ "kind": "contact", "path": "properties.firstName" }`), or give the parameter a `sample` and set `required: false`.
@@ -78,10 +78,10 @@ These reach real people or can't be undone, so each needs the user's explicit wo
 
 - Overall: `metrics_catalog` (what exists), `metrics_summary`, `metrics_series` (with the previous period, optionally for one segment), `insights_list`.
 - An automation: `workflows_analytics` (the full report: goal rate, lift, exit reasons, per-step breakdown, email delivery, opens, clicks and links), `workflows_funnel`, `workflows_timeseries`, `workflows_runs`, `workflows_run`, and `workflows_history` across all of them.
-- A person: `contacts_list`, `contacts_get`, `workflows_nudges_for_contact`, `lists_for_contact`, `lead_magnets_for_contact`.
+- A person: `contacts_list`, `contacts_get`, `workflows_messages_for_contact`, `lists_for_contact`, `lead_magnets_for_contact`.
 - Sent email: `email_sends` (all kinds, `kind: "workflow"` for automations), `email_history` (automation emails, skipped ones too), `email_message`.
 - Engagement: the segment conditions `engagement` (`engaged`, `at_risk`, `inactive`, `new`) and `last_engaged`, with `segments_preview` for the count.
 
 `workflows_analytics` follows runs started in the range, except its `email` part, which covers emails sent in the range.
 
-Report numbers with their window and denominator ("312 of 1,040 new contacts in the last 30 days, 30%"). With a holdout, give nudged and control goal rates and the lift, and say when the sample is too small to call. Keep what the data shows apart from what you suggest doing about it.
+Report numbers with their window and denominator ("312 of 1,040 new contacts in the last 30 days, 30%"). With a holdout, give the goal rates of contacts who got the steps and of the control group and the lift, and say when the sample is too small to call. Keep what the data shows apart from what you suggest doing about it.

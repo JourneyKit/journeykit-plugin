@@ -23,7 +23,7 @@
     "defaultPrompt": [
       "Onboard this project to JourneyKit",
       "Check whether events are reaching JourneyKit",
-      "Build a workflow that nudges users who haven't activated"
+      "Build a workflow that reminds users who haven't activated"
     ],
     "brandColor": "#000000",
     "composerIcon": "./assets/logo.svg",

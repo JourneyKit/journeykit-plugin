@@ -59,7 +59,7 @@ Work it all out before touching anything.
 | Automation | Trigger | Shape | Goal |
 | --- | --- | --- | --- |
 | Welcome | `account_created` (or the sign-up event) | email → wait 2d → `check` core action not performed → tip email | the core action |
-| Activation nudge | `account_created` | wait 3d → `check` core action not performed → email → wait 4d → `check` → second email | the core action |
+| Activation reminder | `account_created` | wait 3d → `check` core action not performed → email → wait 4d → `check` → second email | the core action |
 | Trial ending | `trial_started` | wait trial length minus 3d → `check` no `subscription_started` → email | `subscription_started` |
 | Win-back | `subscription_cancelled` | wait 7d → email | `subscription_started` |
 | Milestone | a property such as `projectCount` becoming `5` | celebrate + next step | a deeper action |
