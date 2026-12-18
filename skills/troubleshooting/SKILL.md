@@ -48,7 +48,7 @@ Read it with `workflows_get`, `workflows_runs` and `workflows_run`. `activity_li
 - Re-entry is `once` and the contact already went through it.
 - The contact came from an import or a bulk list add: those start no workflows.
 - The first `check` step excluded the contact, so the run is `exited`.
-- An email step `skipped` (no address, or the address is suppressed) or `failed` (a required email parameter resolved to nothing): `workflows_nudges_for_contact` shows which.
+- An email step `skipped` (no address, or the address is suppressed) or `failed` (a required email parameter resolved to nothing): `workflows_messages_for_contact` shows which.
 - The contact landed in the holdout: the run is `exited` with no steps, by design.
 
 ## An email or broadcast doesn't go out

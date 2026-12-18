@@ -91,7 +91,7 @@ Pass the result as `blocks`:
 
 The same in every email:
 
-- `{{contact.firstName}}`: a field of the contact it goes to. `firstName`, `name`, `email`, `externalId`, or a custom field by its key (`{{contact.plan}}`; `contact_properties_list` lists them). Works in presets, broadcasts and issues.
+- `{{contact.firstName}}`: a field of the contact it goes to. `firstName`, `name`, `email`, `externalId`, or a custom field by its key (`{{contact.company}}`; `contact_properties_list` lists them). Works in presets, broadcasts and issues.
 - `{{event.orderId}}`: a property of the event that started the automation. Only in a preset, sent by a workflow that starts on an event.
 - `{{run.order.total}}`: something an earlier step of the automation saved, here with `saveAs: "order"` (see the `workflows` skill). Only in a preset, sent by a workflow with a step that saves it.
 - `{{confirm_url}}`: built in, for a list's confirmation email only.

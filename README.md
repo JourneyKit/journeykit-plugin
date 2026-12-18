@@ -54,7 +54,7 @@ The first time the agent uses JourneyKit, a browser window opens: sign in, pick 
 | "Onboard this project to JourneyKit." | The full first-time setup: fields, events, tracking code, branding, sender, emails and paused automations. |
 | "Track when a user upgrades their plan." | Adds the event where it happens, server-side if that's where it's visible. |
 | "Events aren't showing up in JourneyKit." | Diagnoses the install layer by layer and fixes it. |
-| "Build an automation that nudges users who haven't activated after 3 days." | Builds the segment, email and automation, paused, for you to switch on. |
+| "Build an automation that reminds users who haven't activated after 3 days." | Builds the segment, email and automation, paused, for you to switch on. |
 | "Make a trial ending email from your templates." | Starts from a ready-made template or blocks in your branding, rewrites it for your product and saves it as an email you can edit. |
 | "Announce the new pricing to everyone on a paid plan." | Writes the broadcast, shows you the audience size, and sends only on your word. |
 | "Start a monthly newsletter with a signup page." | Creates the list, turns on its public page and adds the form to your site. |
