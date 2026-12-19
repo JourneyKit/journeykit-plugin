@@ -85,7 +85,7 @@ Ask only what you can't decide, typically which action is the core action, if th
 2. **Events:** `event_definitions_add_templates` for standard names, `event_definitions_create` for the rest, with description and properties; `event_definitions_update` for existing ones you've refined.
 3. **Branding:** `email_branding_update` with the full object (it replaces).
 4. **Language:** if the product's users don't read English (the site, the copy), `workspace_settings_set_language` (`de` for German). The footer, forms, public pages and templates follow it; write every email in that language.
-5. **Sender:** `email_postal_address_set`. For a sending domain, `email_domain_set`, give the user the DNS records it returns, and call `email_domain_verify` once they've added them. DNS can take a while, so it needn't finish here: name it in the report if it's pending.
+5. **Sender:** `email_postal_address_set`. For a sending domain, `email_domain_set`, then `email_domain_dns_provider`: if it returns an `automaticSetupUrl`, give the user that link, where they log in at their DNS provider and approve. Otherwise give them the DNS records, with names relative to its `zone`. Call `email_domain_verify` once that's done. DNS can take a while, so it needn't finish here: name it in the report if it's pending.
 
 Done when: every field and event in the plan exists in the workspace with the agreed type.
 

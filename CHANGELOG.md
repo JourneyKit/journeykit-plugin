@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **One-click DNS setup.** Needs a JourneyKit server with it. `email_domain_dns_provider` returns `automaticSetupUrl`: at providers that support it, the user opens it, logs in and approves, and the provider adds the sending domain's DNS records. Null elsewhere. The `onboard` and `troubleshooting` skills use it.
 - **Form lead magnets.** Needs a JourneyKit server with them. `lead_magnets_create` takes `type: "form"`, and the new MCP tool `lead_magnets_set_form` sets its `fields` (`key`, `label`, `type`, `required`, `placeholder`, `options`). Answers are saved on the claim (`lead_magnets_claims` returns `answers`), in the contact property named by `key`, and on the `lead_magnet_claimed` event. `POST /api/subscribe` takes them as `answers`. The `campaigns` and `workflows` skills use it.
 - **Email calendar.** Needs a JourneyKit server with it. `broadcasts_create` and `broadcasts_update` take `plannedFor`, the day a draft is meant for; it sends nothing. New MCP tools `broadcasts_calendar` (emails and dated automations between two moments, plus drafts without a day) and `broadcasts_reschedule` (moves a draft's plan, or when a scheduled broadcast goes out). The `campaigns` skill uses them.
 - **Sender address.** Needs a JourneyKit server with it. Workspaces without a verified domain send from their own address on JourneyKit's domain, with replies to the owner. `email_domain_get` returns `replyTo` and `suggestion` (a sending domain that fits the website); onboarding no longer registers one by itself. The `onboard` and `campaigns` skills use it.
