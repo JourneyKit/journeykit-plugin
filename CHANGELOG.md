@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **One contact's emails.** Needs a JourneyKit server with it. `contacts_get` returns `emails` (how many were sent, opened and clicked, and when the last one went out) and `suppression` (why their address gets no email; null when it does). `email_sends` takes `contactId`. The `workflows` and `troubleshooting` skills use them.
 - **Reply address.** Needs a JourneyKit server with it. New MCP tools `email_reply_to_get` and `email_reply_to_set`: the mailbox that gets replies to the workspace's emails, also with a verified sending domain. Until one is set it's the owner's address. A list's `replyTo` still wins, and an empty one now means this address. The `onboard`, `campaigns` and `troubleshooting` skills use it.
 - **One-click DNS setup.** Needs a JourneyKit server with it. `email_domain_dns_provider` returns `automaticSetupUrl`: at providers that support it, the user opens it, logs in and approves, and the provider adds the sending domain's DNS records. Null elsewhere. The `onboard` and `troubleshooting` skills use it.
 - **Form lead magnets.** Needs a JourneyKit server with them. `lead_magnets_create` takes `type: "form"`, and the new MCP tool `lead_magnets_set_form` sets its `fields` (`key`, `label`, `type`, `required`, `placeholder`, `options`). Answers are saved on the claim (`lead_magnets_claims` returns `answers`), in the contact property named by `key`, and on the `lead_magnet_claimed` event. `POST /api/subscribe` takes them as `answers`. The `campaigns` and `workflows` skills use it.
