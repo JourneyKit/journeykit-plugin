@@ -2,8 +2,9 @@
 
 ## Unreleased
 
+- **Footer blocks.** Needs a JourneyKit server with it. `email_branding_get` and `email_branding_update` have `footerBlocks`, the footer of every email as blocks (the format of an email's `blocks`, without `{{variables}}`, `choices` or `rating`), in place of `footerText`. Open to every plan. `email_branding_update` replaces the whole branding, so send back the footer you read. The `onboard` skill uses it.
 - **Signature.** Needs a JourneyKit server with it. `email_branding_get` and `email_branding_update` have `signature` (`name`, `role`, `imageUrl`, `links` of `type` and `url`), shown at the end of every email, on every plan. `email_branding_update` replaces the whole branding, so send back the signature you read. The `onboard` skill uses it.
-- **Branding kept on Free.** Needs a JourneyKit server with it. On the free plan `email_branding_get` has `afterUpgrade`, the workspace's own branding that an upgrade brings back, and `email_branding_update` saves only `signature` and `footerText`.
+- **Branding kept on Free.** Needs a JourneyKit server with it. On the free plan `email_branding_get` has `afterUpgrade`, the workspace's own branding that an upgrade brings back, and `email_branding_update` saves only `signature`, `footerText` and `footerBlocks`.
 - **UTM parameters.** Needs a JourneyKit server with it. Links in emails get UTM parameters that name the email. `email_tracking_get` returns `tagLinks` and `email_tracking_set` changes it. The `campaigns` skill mentions them.
 - **Test emails to any address.** Needs a JourneyKit server with it. `presets_send_test` takes `to`; without it the test goes to the signed-in member.
 - **Dark mode look.** Needs a JourneyKit server with it. `email_branding_get` and `email_branding_update` have `darkMode` (`primaryColor`, `backgroundColor`, `containerColor`, `textColor`, and an optional `logoUrl`) for mail apps set to dark mode, on paid plans. Null, the default, asks mail apps to keep the normal look. The `onboard` skill uses it.
