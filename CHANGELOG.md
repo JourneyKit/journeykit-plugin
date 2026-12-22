@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Signature.** Needs a JourneyKit server with it. `email_branding_get` and `email_branding_update` have `signature` (`name`, `role`, `imageUrl`, `links` of `type` and `url`), shown at the end of every email, on every plan. `email_branding_update` replaces the whole branding, so send back the signature you read. The `onboard` skill uses it.
+- **Branding kept on Free.** Needs a JourneyKit server with it. On the free plan `email_branding_get` has `afterUpgrade`, the workspace's own branding that an upgrade brings back, and `email_branding_update` saves only `signature` and `footerText`.
+- **UTM parameters.** Needs a JourneyKit server with it. Links in emails get UTM parameters that name the email. `email_tracking_get` returns `tagLinks` and `email_tracking_set` changes it. The `campaigns` skill mentions them.
+- **Test emails to any address.** Needs a JourneyKit server with it. `presets_send_test` takes `to`; without it the test goes to the signed-in member.
+- **Dark mode look.** Needs a JourneyKit server with it. `email_branding_get` and `email_branding_update` have `darkMode` (`primaryColor`, `backgroundColor`, `containerColor`, `textColor`, and an optional `logoUrl`) for mail apps set to dark mode, on paid plans. Null, the default, asks mail apps to keep the normal look. The `onboard` skill uses it.
 - **One contact's emails.** Needs a JourneyKit server with it. `contacts_get` returns `emails` (how many were sent, opened and clicked, and when the last one went out) and `suppression` (why their address gets no email; null when it does). `email_sends` takes `contactId`. The `workflows` and `troubleshooting` skills use them.
 - **Reply address.** Needs a JourneyKit server with it. New MCP tools `email_reply_to_get` and `email_reply_to_set`: the mailbox that gets replies to the workspace's emails, also with a verified sending domain. Until one is set it's the owner's address. A list's `replyTo` still wins, and an empty one now means this address. The `onboard`, `campaigns` and `troubleshooting` skills use it.
 - **One-click DNS setup.** Needs a JourneyKit server with it. `email_domain_dns_provider` returns `automaticSetupUrl`: at providers that support it, the user opens it, logs in and approves, and the provider adds the sending domain's DNS records. Null elsewhere. The `onboard` and `troubleshooting` skills use it.
