@@ -41,7 +41,7 @@ JourneyKit has no browser SDK; all events come from the backend. Work through th
 
 ## An automation doesn't start or doesn't send
 
-Read it with `workflows_get`, `workflows_runs` and `workflows_run`. `activity_list` (with `kinds: ["event", "run"]`) shows whether the trigger event arrived and whether anyone entered, newest first.
+Read it with `workflows_get`, `workflows_runs` and `workflows_run`. `activity_list` (with `kinds: ["event", "run"]`) shows whether the trigger event arrived and whether anyone entered, newest first. In `workflows_run`, `stepData` holds what started the run (`trigger`) and what each step was given and got, by step path; emails, webhooks and connected apps are in `messages`.
 
 - The automation is `paused`: only `active` automations enter contacts.
 - The trigger event name doesn't exactly match what's tracked (`check_setup` → `recent.eventNames`).
@@ -49,6 +49,7 @@ Read it with `workflows_get`, `workflows_runs` and `workflows_run`. `activity_li
 - The contact came from an import or a bulk list add: those start no workflows.
 - The first `check` step excluded the contact, so the run is `exited`.
 - An email step `skipped` (no address, or the address is suppressed) or `failed` (a required email parameter resolved to nothing): `workflows_messages_for_contact` shows which.
+- A step that uses a connected app failed, or an app's events stopped coming in: `connections_test` with the connection's id says whether the app still accepts it. If not, an owner or admin reconnects it under Settings → Integrations.
 - The contact landed in the holdout: the run is `exited` with no steps, by design.
 
 ## An email or broadcast doesn't go out

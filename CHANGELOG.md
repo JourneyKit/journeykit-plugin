@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Testing any connection, and what a run's steps got.** Needs a JourneyKit server with it. `connections_test` works for every connection, not only `http`: for an integration (Shore, Stripe, Slack, …) it makes one request that only reads and says in words (`response`) whether the app accepts it. `workflows_run` returns `stepData`: the event that started the run with its properties (under `trigger`) and what each step was given and got, by step path. The `troubleshooting` skill uses both.
 - **Footer blocks.** Needs a JourneyKit server with it. `email_branding_get` and `email_branding_update` have `footerBlocks`, the footer of every email as blocks (the format of an email's `blocks`, without `{{variables}}`, `choices` or `rating`), in place of `footerText`. Open to every plan. `email_branding_update` replaces the whole branding, so send back the footer you read. The `onboard` skill uses it.
 - **Signature.** Needs a JourneyKit server with it. `email_branding_get` and `email_branding_update` have `signature` (`name`, `role`, `imageUrl`, `links` of `type` and `url`), shown at the end of every email, on every plan. `email_branding_update` replaces the whole branding, so send back the signature you read. The `onboard` skill uses it.
 - **Branding kept on Free.** Needs a JourneyKit server with it. On the free plan `email_branding_get` has `afterUpgrade`, the workspace's own branding that an upgrade brings back, and `email_branding_update` saves only `signature`, `footerText` and `footerBlocks`.
