@@ -63,7 +63,7 @@ The `type` is fixed at creation:
 | --- | --- |
 | `link` | `linkUrl` at creation |
 | `page` | `lead_magnets_set_page` with `blocks`, written like an email (`emails` skill) |
-| `file` | An upload by the user on the lead magnet's Overview tab, which is dashboard-only |
+| `file` | Its file, up to 25 MB: `lead_magnets_upload_url` with the `fileName`, then `curl -T <file> "<uploadUrl>"`, then `lead_magnets_attach_file` with the returned `pathname`. Without a shell, the user uploads it on the lead magnet's Overview tab |
 | `course` | Nothing. Creating it also creates a **live** automation with three lesson emails, one a day, to edit with `workflows_update`; write the lessons with `presets_update` (`emails` skill) |
 | `form` | Nothing. It starts with an optional name; set its questions with `lead_magnets_set_form` |
 
