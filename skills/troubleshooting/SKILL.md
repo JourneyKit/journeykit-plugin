@@ -54,6 +54,7 @@ Read it with `workflows_get`, `workflows_runs` and `workflows_run`. `activity_li
 
 ## An email or broadcast doesn't go out
 
+- Nothing goes out at all: `email_domain_get` returns the reason in `paused` when JourneyKit has paused the workspace's sending, after too many bounces or spam reports. Broadcasts and tests are refused, one under way ends as `failed`, and automation emails are skipped. No tool lifts it. Help the user find the addresses that bounce and people who never opted in, remove them, and have the user contact JourneyKit support with what changed.
 - `broadcasts_send` refused: read its message. The usual causes are a missing postal address (`email_postal_address_set`), a broadcast that isn't a `draft`, a variable a broadcast can't fill (only `{{contact.<field>}}` works there), and one some recipients have no value for (give it a fallback in `fallbacks`).
 - `workflows_set_status` to `active` refused: one of its emails uses a variable it can't fill, such as `{{event.…}}` in a workflow that starts on a field change, or `{{firstName}}` without `contact.`. Fix the email with `presets_update`.
 - Fewer recipients than expected: `broadcasts_audience` counts contacts with an address minus suppressed ones, and on an issue only active members (`confirmedOnly` also drops those who never clicked). A variable with no value and no fallback is left empty, never skipping the recipient; `broadcasts_messages` shows each recipient's status.
