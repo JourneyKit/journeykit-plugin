@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Created date of imported contacts.** Needs a JourneyKit server with it. `firstSeenAt` on a `contacts_import` row now also sets the contact's `created_at`, when it is earlier than what's stored. The `campaigns` skill says so.
+- **Previous issues.** Needs a JourneyKit server with it. New MCP tools: `broadcasts_add_past_issue` puts an issue sent with another tool on a list's public page with its original date, `broadcasts_update_public_issue` edits how a sent issue reads there, and `broadcasts_reset_public_issue` goes back to it as sent. None of them emails anyone. Broadcasts return `sentElsewhere`, `broadcasts_get` also `webVersion`, and `broadcasts_delete` takes issues added this way. The `campaigns` skill uses them.
 - **Emails with edge-to-edge panels and photos.** Needs a JourneyKit server with it. A `panel` or `image` block takes `fullWidth`, a `panel` also `photo` (a picture its colour fades into) and the tone `dark`. The templates are redesigned around them. The `emails` skill mentions them.
 - **Templates per kind of business.** Needs a JourneyKit server with it. `email_templates_list` has 46 longer templates and the new categories `local` (gyms, studios, salons, cafes, restaurants, garages, hotels, property), `coaching` (coaches, courses, workshops) and `clubs-and-b2b` (clubs, nonprofits, B2B, agencies). The `emails` skill mentions them.
 - **Uploading a lead magnet's file.** Needs a JourneyKit server with it. New MCP tool `lead_magnets_upload_url` returns an `uploadUrl` that takes one file with a plain `PUT` for an hour, and the `pathname` to pass to `lead_magnets_attach_file`. The `campaigns` skill uses it.
